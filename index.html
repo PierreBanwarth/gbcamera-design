@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gbcamera-design — charte graphique GBCamera</title>
+<link rel="icon" type="image/svg+xml" href="logo/logo.svg">
+<style>
+:root {
+  --gb-white: #ffffff; --gb-light: #aaaaaa; --gb-dark: #555555; --gb-black: #0d0d0d;
+  --dmg: #9bbc0f; --dmg-dim: #6b8a0b;
+  --bg: #0b0e0c; --card: #171a17; --line: #2a2e2a; --text: #cfcfcf; --hint: #3a3f3a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+       font-family: Consolas, "Cascadia Mono", monospace; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 96px; }
+header { display: flex; align-items: center; gap: 24px; margin-bottom: 56px; }
+header .logo { width: 84px; height: 84px; flex: none; }
+h1 { font-size: 28px; color: var(--gb-white); margin: 0 0 6px; }
+header p { margin: 0; color: var(--gb-light); font-size: 14px; }
+h2 { font-size: 15px; color: var(--dmg); text-transform: uppercase;
+     letter-spacing: 2px; margin: 64px 0 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.pal { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+       padding: 10px 12px; display: flex; align-items: center; gap: 12px; }
+.pal svg { width: 44px; height: 22px; border-radius: 4px; flex: none; }
+.pal .name { font-size: 12px; line-height: 1.3; }
+.pal .name b { color: var(--gb-white); font-weight: 600; display: block; }
+.pal .name span { color: var(--hint); }
+.tokens { display: flex; flex-wrap: wrap; gap: 10px; }
+.tok { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+       padding: 10px; font-size: 11px; text-align: center; }
+.tok i { display: block; width: 64px; height: 36px; border-radius: 6px;
+         margin: 0 auto 8px; border: 1px solid var(--line); }
+.logos { display: flex; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+.frame { border: 6px solid var(--gb-dark); background: var(--gb-black);
+         border-radius: 8%; padding: 0; line-height: 0; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+     padding: 14px 18px; font-size: 13px; overflow-x: auto; color: var(--gb-light); }
+code b { color: var(--dmg); }
+a { color: var(--dmg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" id="logohead"></div>
+    <div>
+      <h1>gbcamera-design</h1>
+      <p>Charte graphique et librairie JS unifiées pour les projets GBCamera — logo, palettes, tokens.</p>
+    </div>
+  </header>
+
+  <h2>Logo</h2>
+  <div class="logos">
+    <div class="frame"><img src="logo/logo.svg" width="220" height="220" alt="Logo GBCamera"></div>
+    <div class="frame"><img src="logo/logo.svg" width="120" height="120" alt=""></div>
+    <div class="frame"><img src="logo/logo.svg" width="64" height="64" alt=""></div>
+    <img src="logo/logo.svg" width="32" height="32" alt="">
+  </div>
+
+  <h2>Palettes (57)</h2>
+  <div class="grid" id="palettes"></div>
+
+  <h2>Tokens</h2>
+  <div class="tokens" id="tokens"></div>
+
+  <h2>Utilisation</h2>
+  <pre>import { logoSVG, PALETTES, TOKENS } from
+  <b>"https://cdn.jsdelivr.net/gh/PierreBanwarth/gbcamera-design@main/lib/index.js"</b>;
+
+const svg = logoSVG({ size: 128 });          // logo vectoriel paramétrable
+const bw  = PALETTES.find(p =&gt; p.shortName === "bw");
+document.body.insertAdjacentHTML("beforeend", svg);</pre>
+
+  <h2>Assets</h2>
+  <ul>
+    <li><a href="logo/logo.svg">logo/logo.svg</a> — source vectorielle canonique (viewBox 512)</li>
+    <li><a href="logo/logo-512.png">logo/logo-512.png</a>, <a href="logo/logo-192.png">192</a>, <a href="logo/logo-48.png">48</a></li>
+    <li><a href="logo/android/">logo/android/</a> — icône adaptative Android (vector drawables)</li>
+    <li><a href="tokens/gb.css">tokens/gb.css</a> — variables CSS de la charte</li>
+    <li><a href="palettes/palettes.json">palettes/palettes.json</a> — les 57 palettes</li>
+  </ul>
+</div>
+
+<script type="module">
+import { PALETTES, TOKENS, logoSVG, mountLogo, paletteSwatchSVG } from "./lib/index.js";
+
+mountLogo(document.getElementById("logohead"));
+
+const gal = document.getElementById("palettes");
+for (const p of PALETTES) {
+  const div = document.createElement("div");
+  div.className = "pal";
+  div.innerHTML = paletteSwatchSVG(p.palette, { height: 22 }) +
+    `<div class="name"><b>${p.name}</b><span>${p.shortName}${p.origin ? " · " + p.origin : ""}</span></div>`;
+  gal.appendChild(div);
+}
+
+const toks = document.getElementById("tokens");
+for (const [group, entries] of Object.entries(TOKENS)) {
+  for (const [name, value] of Object.entries(entries)) {
+    const d = document.createElement("div");
+    d.className = "tok";
+    d.innerHTML = `<i style="background:${value}"></i>--${group === "gb" ? "gb-" : ""}${name}<br>${value}`;
+    toks.appendChild(d);
+  }
+}
+</script>
+</body>
+</html>

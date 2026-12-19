@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gbcamera-design : logo pleine surface, rogné par le mask du launcher -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#ffffff" android:pathData="M0,0h54v54h-54z"/>
+    <path android:fillColor="#aaaaaa" android:pathData="M54,0h54v54h-54z"/>
+    <path android:fillColor="#555555" android:pathData="M0,54h54v54h-54z"/>
+    <path android:fillColor="#000000" android:pathData="M54,54h54v54h-54z"/>
+    <path android:fillColor="#000000" android:pathData="M20.67,54.0 A33.33,33.33 0 0 1 54.0,20.67 L54.0,25.52 A28.48,28.48 0 0 0 25.52,54.0 Z"/>
+    <path android:fillColor="#555555" android:pathData="M54.0,20.67 A33.33,33.33 0 0 1 87.33,54.0 L82.48,54.0 A28.48,28.48 0 0 0 54.0,25.52 Z"/>
+    <path android:fillColor="#ffffff" android:pathData="M87.33,54.0 A33.33,33.33 0 0 1 54.0,87.33 L54.0,82.48 A28.48,28.48 0 0 0 82.48,54.0 Z"/>
+    <path android:fillColor="#aaaaaa" android:pathData="M54.0,87.33 A33.33,33.33 0 0 1 20.67,54.0 L25.52,54.0 A28.48,28.48 0 0 0 54.0,82.48 Z"/>
+</vector>

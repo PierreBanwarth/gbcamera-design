@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GBCamera Android Manager">
+  <!-- gbcamera-design - logo canonique. Généré par tools/build_assets.py -->
+  <defs>
+    <clipPath id="silhouette"><path d="M 111.0,0 L 401.0,0 C 453.1,0 512.0,58.9 512.0,111.0 L 512.0,401.0 C 512.0,453.1 453.1,512.0 401.0,512.0 L 111.0,512.0 C 58.9,512.0 0,453.1 0,401.0 L 0,111.0 C 0,58.9 58.9,0 111.0,0 Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#silhouette)">
+    <rect x="0" y="0" width="256.0" height="256.0" fill="#ffffff"/>
+    <rect x="256.0" y="0" width="256.0" height="256.0" fill="#aaaaaa"/>
+    <rect x="0" y="256.0" width="256.0" height="256.0" fill="#555555"/>
+    <rect x="256.0" y="256.0" width="256.0" height="256.0" fill="#000000"/>
+    <path d="M 98.0,256.0 A 158.0,158.0 0 0 1 256.0,98.0 L 256.0,121.0 A 135.0,135.0 0 0 0 121.0,256.0 Z" fill="#000000"/>
+    <path d="M 256.0,98.0 A 158.0,158.0 0 0 1 414.0,256.0 L 391.0,256.0 A 135.0,135.0 0 0 0 256.0,121.0 Z" fill="#555555"/>
+    <path d="M 414.0,256.0 A 158.0,158.0 0 0 1 256.0,414.0 L 256.0,391.0 A 135.0,135.0 0 0 0 391.0,256.0 Z" fill="#ffffff"/>
+    <path d="M 256.0,414.0 A 158.0,158.0 0 0 1 98.0,256.0 L 121.0,256.0 A 135.0,135.0 0 0 0 256.0,391.0 Z" fill="#aaaaaa"/>
+  </g>
+</svg>
