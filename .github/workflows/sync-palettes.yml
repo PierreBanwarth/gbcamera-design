@@ -1,0 +1,47 @@
+name: Sync palettes from the app
+
+# Garde les palettes de la lib à jour depuis la source de vérité :
+# le repo GBCamera-Android-Manager (res/raw/palettes.json, branche main).
+# Télécharge le JSON, régénère palettes/palettes.json + lib/palettes.js
+# via tools/build_assets.py --palettes-only, et commite si changement.
+# Mêmes mécaniques que le pipeline telemetry-refresh du site perso.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '33 5 * * 1' # lundis 05:33 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the app palettes
+        run: |
+          curl -fSs --max-time 60 \
+            -o palettes-src.json \
+            https://raw.githubusercontent.com/PierreBanwarth/GBCamera-Android-Manager/main/app/src/main/res/raw/palettes.json
+
+      - name: Regenerate palettes
+        run: |
+          pip install --quiet pillow
+          python tools/build_assets.py \
+            --palettes palettes-src.json \
+            --palettes-only
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add palettes/palettes.json lib/palettes.js
+          if git diff --cached --quiet; then
+            echo "No palette change since the last run."
+            exit 0
+          fi
+          git commit -m "chore(palettes): sync from GBCamera-Android-Manager"
+          git push

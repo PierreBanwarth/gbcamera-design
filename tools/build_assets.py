@@ -244,27 +244,32 @@ def main():
     ap.add_argument("--palettes", default=os.path.join(ROOT, "..", "android dev",
                    "GBCamera-Android-Manager", "app", "src", "main", "res", "raw", "palettes.json"))
     ap.add_argument("--skip-validate", action="store_true")
+    ap.add_argument("--palettes-only", action="store_true",
+                    help="ne régénérer que palettes/palettes.json et lib/palettes.js "
+                         "(utilisé par le workflow CI : évite de réécrire les PNG "
+                         "avec une version de Pillow différente)")
     args = ap.parse_args()
 
     logo_dir = os.path.join(ROOT, "logo")
     os.makedirs(logo_dir, exist_ok=True)
 
-    write_svg(os.path.join(logo_dir, "logo.svg"))
-    for size in (48, 192, 512):
-        render_png(size).save(os.path.join(logo_dir, f"logo-{size}.png"))
-    print("logo : logo.svg + PNG 48/192/512")
+    if not args.palettes_only:
+        write_svg(os.path.join(logo_dir, "logo.svg"))
+        for size in (48, 192, 512):
+            render_png(size).save(os.path.join(logo_dir, f"logo-{size}.png"))
+        print("logo : logo.svg + PNG 48/192/512")
 
-    write_android_vectors(os.path.join(logo_dir, "android"))
-    print("logo/android : vector drawables adaptatifs")
+        write_android_vectors(os.path.join(logo_dir, "android"))
+        print("logo/android : vector drawables adaptatifs")
 
-    for dpi, size in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96),
-                      ("xxhdpi", 144), ("xxxhdpi", 192)):
-        d = os.path.join(logo_dir, "android", f"mipmap-{dpi}")
-        os.makedirs(d, exist_ok=True)
-        im = render_png(size)
-        im.save(os.path.join(d, "ic_launcher.png"))
-        im.save(os.path.join(d, "ic_launcher_round.png"))
-    print("logo/android : mipmaps 48/72/96/144/192")
+        for dpi, size in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96),
+                          ("xxhdpi", 144), ("xxxhdpi", 192)):
+            d = os.path.join(logo_dir, "android", f"mipmap-{dpi}")
+            os.makedirs(d, exist_ok=True)
+            im = render_png(size)
+            im.save(os.path.join(d, "ic_launcher.png"))
+            im.save(os.path.join(d, "ic_launcher_round.png"))
+        print("logo/android : mipmaps 48/72/96/144/192")
 
     with open(args.palettes, encoding="utf-8") as f:
         data = json.load(f)
