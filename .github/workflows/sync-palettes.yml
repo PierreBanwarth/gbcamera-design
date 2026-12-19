@@ -8,6 +8,10 @@ name: Sync palettes from the app
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    # Envoyé par la CI du repo app quand res/raw/palettes.json change
+    # sur main (nécessite un PAT, secret PAT_CROSS_REPO côté app).
+    types: [palettes-changed]
   schedule:
     - cron: '33 5 * * 1' # lundis 05:33 UTC
 
