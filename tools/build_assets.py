@@ -166,7 +166,7 @@ def write_android_vectors(outdir):
     lo, to, ro, bo = round(c - o, 2), round(c - o, 2), round(c + o, 2), round(c + o, 2)
     li, ti, ri, bi = round(c - i, 2), round(c - i, 2), round(c + i, 2), round(c + i, 2)
     fg = f"""<?xml version="1.0" encoding="utf-8"?>
-<!-- gbcamera-design : logo pleine surface, rogné par le mask du launcher -->
+<!-- gbcamera-design : quadrants pleine surface, anneau a l'echelle de la fenetre visible (72dp) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -256,6 +256,15 @@ def main():
 
     write_android_vectors(os.path.join(logo_dir, "android"))
     print("logo/android : vector drawables adaptatifs")
+
+    for dpi, size in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96),
+                      ("xxhdpi", 144), ("xxxhdpi", 192)):
+        d = os.path.join(logo_dir, "android", f"mipmap-{dpi}")
+        os.makedirs(d, exist_ok=True)
+        im = render_png(size)
+        im.save(os.path.join(d, "ic_launcher.png"))
+        im.save(os.path.join(d, "ic_launcher_round.png"))
+    print("logo/android : mipmaps 48/72/96/144/192")
 
     with open(args.palettes, encoding="utf-8") as f:
         data = json.load(f)
