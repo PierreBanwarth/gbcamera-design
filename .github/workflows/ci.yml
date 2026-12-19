@@ -4,7 +4,7 @@ name: CI lib intégrité
 #  - idempotence : tools/build_assets.py rejoué sur les sources commitées
 #    ne doit rien changer (le repo reste propre après régénération).
 #  - smoke : lib/index.js charge en ESM, 57 palettes de 4 couleurs,
-#    logoSVG() retourne un SVG valide.
+#    logoSVG() retourne un SVG valide, GBCharts expose ses 4 graphiques.
 
 on:
   push:
@@ -63,5 +63,13 @@ jobs:
             if (typeof svg !== 'string' || !svg.includes('<svg')) {
               throw new Error('logoSVG() ne retourne pas un SVG');
             }
-            console.log('SMOKE OK : ' + m.PALETTES.length + ' palettes, logoSVG ' + svg.length + ' chars');
+            if (typeof m.GBCharts !== 'object' || m.GBCharts === null) {
+              throw new Error('GBCharts manquant dans lib/gbcharts.js');
+            }
+            ['histogram', 'hbars', 'sparkline', 'palbars'].forEach(function (f) {
+              if (typeof m.GBCharts[f] !== 'function' || typeof m[f] !== 'function') {
+                throw new Error('gbcharts : fonction manquante : ' + f);
+              }
+            });
+            console.log('SMOKE OK : ' + m.PALETTES.length + ' palettes, logoSVG ' + svg.length + ' chars, GBCharts ' + Object.keys(m.GBCharts).length + ' graphiques');
           }).catch(e => { console.error(e.message); process.exit(1); })"

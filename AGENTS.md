@@ -9,7 +9,7 @@ pierrebanwarth.com et le deck de présentation. Deep dive :
 ## Faits vérifiés (vérifier avant de supposer)
 
 - `lib/` est une lib ESM native (`"type": "module"`), aucun build.
-  Exports : `PALETTES`, `logoSVG`, `TOKENS`, `indicesToCanvas`, …
+  Exports : `PALETTES`, `logoSVG`, `TOKENS`, `indicesToCanvas`, `GBCharts`, …
 - **Fichiers générés — ne jamais éditer à la main** : `lib/palettes.js`
   (et `palettes/palettes.json` en amont) sont produits par
   `tools/build_assets.py` ; le chemin palettes par défaut du script
@@ -32,6 +32,10 @@ pierrebanwarth.com et le deck de présentation. Deep dive :
   et le deck du site consomme maintenant les palettes via
   `sync-deck-palettes.yml` du repo personnal-website (05:45 UTC).
   Tout re-export du logo exige une re-copie manuelle côté app.
+- **GBCharts : design → deck** : `lib/gbcharts.js` (ESM) est la source de
+  vérité ; le deck du site charge une copie JS classique générée par
+  `tools/presentation/tools/sync_deck_gbcharts.py` (repo website),
+  synchronisée par le même workflow `sync-deck-palettes.yml`.
 
 ## Règles
 
