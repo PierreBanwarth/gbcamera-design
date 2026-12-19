@@ -1,0 +1,67 @@
+name: CI lib intégrité
+
+# Garantit que la lib générée est intègre :
+#  - idempotence : tools/build_assets.py rejoué sur les sources commitées
+#    ne doit rien changer (le repo reste propre après régénération).
+#  - smoke : lib/index.js charge en ESM, 57 palettes de 4 couleurs,
+#    logoSVG() retourne un SVG valide.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  idempotence:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Python deps
+        run: pip install --quiet pillow
+
+      - name: Regenerate assets from committed sources
+        # --palettes palettes/palettes.json : la source est la copie commitée
+        # du repo (le chemin par défaut pointe hors repo, vers l'app Android).
+        # --palettes-only : ne pas réécrire les PNG, dont les octets peuvent
+        # varier selon la version de Pillow (même mécanique que sync-palettes.yml).
+        run: |
+          python tools/build_assets.py \
+            --palettes palettes/palettes.json \
+            --palettes-only
+
+      - name: Le repo doit être propre après régénération
+        run: git diff --exit-code
+
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Smoke test lib/index.js
+        run: |
+          node --input-type=module -e "import('./lib/index.js').then(m => {
+            if (!Array.isArray(m.PALETTES)) throw new Error('PALETTES manquant');
+            if (m.PALETTES.length !== 57) throw new Error('attendu 57 palettes, obtenu ' + m.PALETTES.length);
+            for (const p of m.PALETTES) {
+              if (!Array.isArray(p.palette) || p.palette.length !== 4) {
+                throw new Error('palette sans 4 couleurs : ' + p.shortName);
+              }
+            }
+            const svg = m.logoSVG();
+            if (typeof svg !== 'string' || !svg.includes('<svg')) {
+              throw new Error('logoSVG() ne retourne pas un SVG');
+            }
+            console.log('SMOKE OK : ' + m.PALETTES.length + ' palettes, logoSVG ' + svg.length + ' chars');
+          }).catch(e => { console.error(e.message); process.exit(1); })"
